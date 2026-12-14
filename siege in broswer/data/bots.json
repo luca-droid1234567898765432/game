@@ -1,0 +1,20 @@
+{
+  "defaultDifficulty": "medium",
+  "visionDegrees": 116,
+  "visionDistance": 44,
+  "spawnRunSeconds": 1.35,
+  "holdSeconds": 2.6,
+  "coverSeconds": 1.8,
+  "levels": {
+    "easy":   { "reactionSeconds": 0.72, "errorDegrees": 3.6, "aggression": 0.25 },
+    "medium": { "reactionSeconds": 0.44, "errorDegrees": 1.9, "aggression": 0.55 },
+    "hard":   { "reactionSeconds": 0.26, "errorDegrees": 0.95, "aggression": 0.85 }
+  },
+  "orders": [
+    { "weapon": "vx7", "slots": { "sight": "prism", "grip": "orbit", "barrel": "arc" } },
+    { "weapon": "vx7", "slots": { "sight": "prism", "grip": "orbit" } },
+    { "weapon": "vx7", "slots": {} },
+    { "weapon": "echo", "slots": { "grip": "flux" } },
+    { "weapon": "echo", "slots": {} }
+  ]
+}

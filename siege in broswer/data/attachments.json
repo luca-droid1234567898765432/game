@@ -1,0 +1,18 @@
+{
+  "sight": {
+    "prism": { "name": "Prism", "cost": 200, "scale": { "zoom": 1.2 } },
+    "iris":  { "name": "Iris", "cost": 300, "scale": { "zoom": 1.6, "aimSeconds": 1.15 } }
+  },
+  "barrel": {
+    "nova":  { "name": "Nova", "cost": 350, "scale": { "damage": 1.06, "recoilScale": 1.05 } },
+    "arc":   { "name": "Arc", "cost": 300, "scale": { "recoilScale": 0.92, "damage": 0.97 } }
+  },
+  "grip": {
+    "orbit": { "name": "Orbit", "cost": 250, "scale": { "recoilScale": 0.90, "speedScale": 0.98 } },
+    "flux":  { "name": "Flux", "cost": 250, "scale": { "recoilScale": 0.96, "spreadDegrees": 0.92 } }
+  },
+  "suppressor": {
+    "hush":  { "name": "Hush", "cost": 400, "scale": { "soundScale": 0.65, "flashScale": 0.55, "damage": 0.97 } },
+    "veil":  { "name": "Veil", "cost": 400, "scale": { "soundScale": 0.8, "flashScale": 0.25, "speedScale": 0.98 } }
+  }
+}

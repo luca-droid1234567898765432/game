@@ -1,0 +1,50 @@
+{
+  "vx7": {
+    "name": "VX-7",
+    "cost": 1200,
+    "automatic": true,
+    "damage": 34,
+    "rpm": 600,
+    "magazine": 30,
+    "reserve": 90,
+    "reloadSeconds": 2.1,
+    "range": 110,
+    "speedScale": 0.96,
+    "spreadDegrees": 0.38,
+    "aimSpreadScale": 0.4,
+    "zoom": 1.25,
+    "aimSeconds": 0.16,
+    "recoilScale": 1,
+    "recoverySeconds": 0.32,
+    "patternResetSeconds": 0.38,
+    "recoilDegrees": [
+      [0.00, 0.76], [0.13, 0.88], [-0.08, 0.92], [-0.24, 0.98],
+      [-0.31, 1.03], [0.08, 0.94], [0.28, 0.89], [0.41, 0.85],
+      [0.24, 0.90], [-0.13, 0.92], [-0.34, 0.99], [-0.12, 0.91]
+    ],
+    "flashScale": 1,
+    "soundScale": 1
+  },
+  "echo": {
+    "name": "Echo",
+    "cost": 0,
+    "automatic": false,
+    "damage": 25,
+    "rpm": 360,
+    "magazine": 12,
+    "reserve": 48,
+    "reloadSeconds": 1.5,
+    "range": 85,
+    "speedScale": 1,
+    "spreadDegrees": 0.45,
+    "aimSpreadScale": 0.45,
+    "zoom": 1.15,
+    "aimSeconds": 0.13,
+    "recoilScale": 1,
+    "recoverySeconds": 0.24,
+    "patternResetSeconds": 0.35,
+    "recoilDegrees": [[0.04, 1.15], [-0.11, 1.25], [0.13, 1.35], [-0.16, 1.2]],
+    "flashScale": 0.8,
+    "soundScale": 0.85
+  }
+}

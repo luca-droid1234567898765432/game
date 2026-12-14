@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121a21">
+    <link rel="icon" href="/mark.svg">
+    <title>Breakline — Foundry</title>
+  </head>
+  <body>
+    <canvas id="world" aria-label="First-person map"></canvas>
+    <div id="reticle" hidden aria-hidden="true"></div>
+    <div id="connection" hidden>Connecting</div>
+    <div id="feedback" hidden>
+      <canvas id="minimap" aria-label="Minimap showing sites and living teammates"></canvas>
+      <div id="sound-status" role="status" hidden></div>
+      <div id="feed" role="log" aria-label="Kill feed"></div>
+      <div id="hit-marker" role="img" hidden>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M6 6l8 8m12 12 8 8M6 34l8-8m12-12 8-8"/>
+        </svg>
+      </div>
+      <section id="scores" aria-label="Scoreboard" hidden>
+        <div class="score-panel">
+          <header><h2>Scoreboard</h2><span id="score-sub"></span></header>
+          <div id="tables"></div>
+          <footer><span>Obj &nbsp; / &nbsp; Plants + defuses</span><span>Tab &nbsp; / &nbsp; Close</span></footer>
+        </div>
+      </section>
+    </div>
+    <section id="match" aria-label="Match status" hidden>
+      <div id="round-hud">
+        <div class="attack">ATK <strong id="attack-score"></strong></div>
+        <div class="clock"><small id="phase"></small><strong id="time"></strong></div>
+        <div class="defend"><strong id="defend-score"></strong> DEF</div>
+      </div>
+      <div id="side"><b id="role"></b><span id="cash"></span></div>
+      <div id="objective" hidden>
+        <span id="task"></span>
+        <div class="meter" hidden><div id="progress"></div></div>
+      </div>
+      <div id="outcome" hidden>
+        <small id="reason"></small>
+        <strong id="result"></strong>
+        <span id="reward"></span>
+      </div>
+    </section>
+    <div id="posture" hidden></div>
+    <div id="drag-help" hidden>Drag to look &nbsp; / &nbsp; Click to fire</div>
+    <aside id="health" aria-label="Health" hidden>
+      <div class="counts"><span class="plus" aria-hidden="true"></span><strong id="hp"></strong> HP</div>
+      <div class="meter"><div id="hp-fill"></div></div>
+    </aside>
+    <aside id="spectator" aria-live="polite" hidden>
+      <div class="out">Eliminated</div>
+      <div id="watching"></div>
+      <div id="cycle" hidden><kbd>←</kbd> Switch player <kbd>→</kbd></div>
+    </aside>
+    <aside id="ammo" aria-label="Ammunition" hidden>
+      <div id="ammo-label"></div>
+      <div class="counts"><strong id="rounds"></strong><span id="reserve"></span></div>
+      <div class="meter"><div id="fill"></div></div>
+      <div id="reload-state"></div>
+    </aside>
+    <main id="entry">
+      <header>
+        <div class="brand"><img src="/mark.svg" width="43" height="38" alt=""><span>Breakline</span></div>
+        <div class="entry-tools">
+          <div class="mode">Shared session</div>
+          <button id="sound" aria-label="Mute sound (M)" aria-pressed="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+              <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+            </svg>
+          </button>
+          <button id="open-bots" disabled>
+            <svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="14" rx="3"/><path d="M12 6V2M9 2h6M8 11v4M16 11v4M0 11v4M24 11v4"/>
+            </svg>Bot match
+          </button>
+          <button id="open-room" disabled>
+            <svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="6" r="3.8"/><path d="M2 18v-2c0-5 14-5 14 0v2M16 3a3.5 3.5 0 0 1 0 6.5M18 12c3 0 4 2 4 4v2"/>
+            </svg>Custom lobby
+          </button>
+          <button id="leave-game" hidden>Leave match</button>
+        </div>
+      </header>
+      <section>
+        <div class="label" id="label">Training map</div>
+        <nav id="maps" aria-label="Choose map">
+          <button data-map="foundry">Foundry</button>
+          <button data-map="bistro">Bistro</button>
+        </nav>
+        <h1 id="map-name"></h1>
+        <div class="actions">
+          <div class="commands">
+            <button class="primary" id="enter" disabled>
+              <span>Loading</span>
+              <svg width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+                <path d="M1 11H24M15 2L24 11L15 20" stroke="currentColor" stroke-width="3"/>
+              </svg>
+            </button>
+            <button id="customize" disabled>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M0 5H5M10 5H20M0 15H11M16 15H20"/>
+                <circle cx="7" cy="5" r="2.5"/><circle cx="13" cy="15" r="2.5"/>
+              </svg><span>Loadout</span>
+            </button>
+          </div>
+          <ul aria-label="Controls">
+            <li><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>Move</li>
+            <li>
+              <svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="17" height="25" rx="8.5"/>
+                <path d="M10 6V11" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>Look
+            </li>
+            <li><kbd>Shift</kbd>Sprint</li>
+            <li><kbd>C</kbd>Crouch</li>
+            <li><kbd>Z</kbd>Prone</li>
+            <li><kbd>LMB</kbd>Fire</li>
+            <li><kbd>RMB</kbd>Aim</li>
+            <li><kbd>R</kbd>Reload</li>
+            <li><div class="keys"><kbd>Q</kbd><kbd>E</kbd></div>Lean</li>
+            <li><kbd>Esc</kbd>Pause</li>
+            <li><kbd>Tab</kbd>Scores</li>
+            <li><kbd>M</kbd>Sound</li>
+          </ul>
+        </div>
+        <p id="notice" role="status" hidden></p>
+      </section>
+    </main>
+    <dialog id="rooms" aria-labelledby="lobby-title">
+      <header>
+        <div>
+          <div class="label"><span id="lobby-map">Foundry</span> / Plant &amp; defuse</div>
+          <h2 id="lobby-title">Custom lobby</h2>
+        </div>
+        <button id="leave-room">Close</button>
+      </header>
+      <section id="solo" hidden aria-label="Solo game">
+        <div class="duel" aria-label="5 versus 5">
+          <div><strong>05</strong><small>You + 4 bots</small></div>
+          <b>VS</b>
+          <div><strong>05</strong><small>5 bots</small></div>
+        </div>
+        <fieldset>
+          <legend>Bot difficulty</legend>
+          <div id="levels"></div>
+        </fieldset>
+        <p id="difficulty-help"></p>
+        <button id="start-solo" class="primary">Start bot match <span aria-hidden="true">→</span></button>
+      </section>
+      <form id="room-form">
+        <label for="nickname">Display name <span>optional</span></label>
+        <input id="nickname" placeholder="Player" autocomplete="off" spellcheck="false">
+        <button type="button" class="primary" id="create-room">Create room <span aria-hidden="true">+</span></button>
+        <div class="divider">Or join a friend</div>
+        <label for="invite">Room code or invite link</label>
+        <div class="join-line">
+          <input id="invite" placeholder="Enter code or link" autocomplete="off" spellcheck="false" maxlength="512">
+          <button type="submit" id="join-room">Join room</button>
+        </div>
+      </form>
+      <div id="room-board" hidden>
+        <section class="invitation" aria-label="Invitation">
+          <div><small>Room code</small><strong id="room-code"></strong></div>
+          <input aria-label="Invite link" id="invite-link" readonly>
+          <button id="copy-invite">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="7" y="7" width="11" height="11" rx="1"/><path d="M13 4V2H2V13H4"/>
+            </svg><span>Copy link</span>
+          </button>
+        </section>
+        <p id="local-note" hidden>This address works on this computer. For LAN play, open the game at its network address.</p>
+        <div class="lobby-grid">
+          <div id="teams"></div>
+          <section class="settings" aria-label="Match settings">
+            <h3>Match settings</h3>
+            <div id="options"></div>
+          </section>
+        </div>
+        <footer>
+          <p id="room-hint"></p>
+          <button class="primary" id="start-match">Start match <span aria-hidden="true">→</span></button>
+        </footer>
+      </div>
+      <p id="room-message" role="status" hidden></p>
+    </dialog>
+    <dialog id="loadout" aria-label="Loadout">
+      <div class="loadout-bar">
+        <div class="label" id="shop-title">Loadout</div>
+        <span id="budget"></span>
+        <button id="dismiss" aria-label="Close without saving">×</button>
+      </div>
+      <div class="workbench">
+        <section class="profile">
+          <h2 id="rifle-name"></h2>
+          <p id="specs"></p>
+          <canvas id="preview" aria-label="Weapon preview"></canvas>
+          <dl id="stats"></dl>
+          <small>¹ Sound is a preview stat. Audio is off in this build.</small>
+        </section>
+        <section class="choices" aria-label="Equipment">
+          <div id="weapons" hidden></div>
+          <div id="slots"></div>
+          <button class="primary" id="equip">Equip loadout <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </dialog>
+    <script type="module" src="/client/main.js"></script>
+  </body>
+</html>

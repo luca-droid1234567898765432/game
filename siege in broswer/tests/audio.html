@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Breakline audio test</title>
+<style>
+  body { color: #f3f7fa; background: #11202e; font: 17px/1.5 system-ui; max-width: 40rem; margin: 12vh auto; }
+  h1 { color: #ffcd32; } pre { padding: 1rem; background: #07131d; }
+</style>
+<h1>Breakline audio test</h1>
+<p>Offline stereo output from the game mixer. This test runs silently.</p>
+<pre>Rendering…</pre>
+<script type="module">
+  import { createMixer } from '../client/audio.js';
+
+  const output = document.querySelector('pre');
+  const log = [];
+  try {
+    for (const [id, pan, on] of [
+      ['rifle', 0, true], ['pistol', -1, true], ['step', 1, true],
+      ['reload', 0, true], ['hit', 0, true], ['plant', 0, true], ['blast', 0, false],
+    ]) {
+      const context = new OfflineAudioContext(2, 60000, 48000);
+      const mixer = createMixer(context);
+      mixer.audible(on);
+      mixer.play(id, 1, pan);
+      const audio = await context.startRendering();
+      const peaks = [0, 1].map(channel =>
+        audio.getChannelData(channel).reduce((peak, v) => Math.max(peak, Math.abs(v)), 0));
+      log.push([on ? id : 'muted', ...peaks.map(v => v.toFixed(4))].join('   '));
+      const expected = [on && pan < 1, on && pan > -1];
+      if (!peaks.every((peak, i) => Number.isFinite(peak) && (expected[i] ? peak > 0.001 : peak < 0.0001))) {
+        throw new Error('Unexpected stereo levels');
+      }
+    }
+    log.push('PASS');
+  } catch (error) {
+    log.push('FAIL   ' + error.message);
+  }
+  output.textContent = log.join('\n');
+</script>
+</html>

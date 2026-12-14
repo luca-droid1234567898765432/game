@@ -1,0 +1,275 @@
+{
+  "name": "Bistro",
+  "units": "meters; x east, y south; origin = building top-left corner; building footprint 60 x 44; each floor 3.2 m ceiling; wall thickness 1-2 m",
+  "floors": {
+    "ground": {
+      "z": 0,
+      "rooms": [
+        {
+          "name": "Foyer",
+          "rect": [1, 17, 11, 27]
+        },
+        {
+          "name": "Coat room",
+          "rect": [1, 1, 11, 15]
+        },
+        {
+          "name": "Lounge",
+          "rect": [1, 29, 11, 43]
+        },
+        {
+          "name": "Dining",
+          "rect": [13, 13, 35, 31]
+        },
+        {
+          "name": "Bar",
+          "rect": [13, 1, 27, 11]
+        },
+        {
+          "name": "Kitchen",
+          "rect": [29, 1, 45, 11],
+          "site": "A"
+        },
+        {
+          "name": "Cold store",
+          "rect": [47, 1, 59, 11]
+        },
+        {
+          "name": "Service hall",
+          "rect": [37, 13, 47, 31]
+        },
+        {
+          "name": "Staff room",
+          "rect": [49, 13, 59, 31],
+          "defender_spawn": true
+        },
+        {
+          "name": "Cellar",
+          "rect": [13, 33, 31, 43]
+        },
+        {
+          "name": "Back stairs room",
+          "rect": [33, 33, 47, 43]
+        },
+        {
+          "name": "Pantry",
+          "rect": [49, 33, 59, 43]
+        }
+      ],
+      "doors": [
+        [11, 19, 13, 25],
+        [5, 15, 8, 17],
+        [5, 27, 8, 29],
+        [11, 5, 13, 8],
+        [27, 4, 29, 7],
+        [45, 4, 47, 7],
+        [18, 11, 21, 13],
+        [40, 11, 42, 13],
+        [52, 11, 55, 13],
+        [47, 20, 49, 23],
+        [52, 31, 55, 33],
+        [47, 36, 49, 39],
+        [40, 31, 43, 33],
+        [31, 36, 33, 39],
+        [11, 36, 13, 39],
+        [20, 31, 24, 33],
+        [35, 15, 37, 18],
+        [35, 21, 37, 24],
+        [0, 19, 1, 23]
+      ],
+      "windows": [
+        [30, 11, 34, 13],
+        [0, 6, 1, 10],
+        [0, 34, 1, 38],
+        [16, 0, 19, 1],
+        [21, 0, 24, 1],
+        [35, 0, 38, 1],
+        [51, 0, 54, 1],
+        [19, 43, 22, 44],
+        [24, 43, 27, 44],
+        [4, 43, 7, 44],
+        [52, 43, 55, 44],
+        [59, 17, 60, 21]
+      ],
+      "breakable_walls": [
+        [27, 8, 29, 11],
+        [35, 26, 37, 30],
+        [56, 11, 58, 13]
+      ],
+      "pillars": [
+        [19, 17, 21, 19],
+        [19, 25, 21, 27],
+        [28, 17, 30, 19]
+      ],
+      "stairs": [
+        {
+          "name": "main stairs",
+          "rect": [25, 27, 35, 31],
+          "to": "upper"
+        },
+        {
+          "name": "back stairs",
+          "rect": [35, 35, 45, 41],
+          "to": "upper"
+        }
+      ],
+      "floor_hatches_above": [
+        [14, 3, 17, 6],
+        [41, 3, 44, 6]
+      ]
+    },
+    "upper": {
+      "z": 3.2,
+      "rooms": [
+        {
+          "name": "Study",
+          "rect": [1, 1, 11, 15]
+        },
+        {
+          "name": "Bedroom",
+          "rect": [1, 17, 11, 27]
+        },
+        {
+          "name": "Guest room",
+          "rect": [1, 29, 11, 43]
+        },
+        {
+          "name": "Library",
+          "rect": [13, 1, 31, 11]
+        },
+        {
+          "name": "Mezzanine",
+          "rect": [13, 13, 35, 31],
+          "void": [17, 17, 31, 27]
+        },
+        {
+          "name": "Gallery",
+          "rect": [33, 1, 45, 11]
+        },
+        {
+          "name": "Storage",
+          "rect": [47, 1, 59, 11]
+        },
+        {
+          "name": "East hall",
+          "rect": [37, 13, 47, 31]
+        },
+        {
+          "name": "Office",
+          "rect": [49, 13, 59, 31],
+          "site": "B"
+        },
+        {
+          "name": "Archive",
+          "rect": [13, 33, 31, 43]
+        },
+        {
+          "name": "Back landing",
+          "rect": [33, 33, 47, 43]
+        },
+        {
+          "name": "Closet",
+          "rect": [49, 33, 59, 43]
+        }
+      ],
+      "doors": [
+        [11, 4, 13, 7],
+        [5, 15, 8, 17],
+        [5, 27, 8, 29],
+        [11, 19, 13, 22],
+        [18, 11, 21, 13],
+        [31, 4, 33, 7],
+        [45, 4, 47, 7],
+        [40, 11, 42, 13],
+        [52, 11, 55, 13],
+        [47, 20, 49, 23],
+        [52, 31, 55, 33],
+        [47, 36, 49, 39],
+        [40, 31, 43, 33],
+        [31, 36, 33, 39],
+        [11, 36, 13, 39],
+        [20, 31, 23, 33],
+        [35, 15, 37, 18],
+        [35, 21, 37, 24]
+      ],
+      "windows": [
+        [0, 4, 1, 8],
+        [0, 20, 1, 24],
+        [0, 34, 1, 38],
+        [17, 0, 20, 1],
+        [23, 0, 26, 1],
+        [37, 0, 40, 1],
+        [51, 0, 54, 1],
+        [20, 43, 23, 44],
+        [24, 43, 27, 44],
+        [38, 43, 41, 44],
+        [52, 43, 55, 44],
+        [59, 20, 60, 24]
+      ],
+      "breakable_walls": [
+        [31, 8, 33, 11],
+        [47, 26, 49, 30],
+        [27, 31, 29, 33]
+      ],
+      "stairs": [
+        {
+          "name": "main stairs",
+          "rect": [25, 27, 35, 31],
+          "to": "ground"
+        },
+        {
+          "name": "back stairs",
+          "rect": [35, 35, 45, 41],
+          "to": "ground"
+        }
+      ],
+      "floor_hatches": [
+        [14, 3, 17, 6],
+        [41, 3, 44, 6]
+      ],
+      "railed_void": [17, 17, 31, 27]
+    }
+  },
+  "exterior_yard": {
+    "rect": [-16, -12, 76, 56],
+    "note": "open ground around the building; low perimeter fence; cover crates and a few walls as the agent sees fit"
+  },
+  "spawns": {
+    "attackers": {
+      "rect": [-14, 14, -4, 30],
+      "facing": "east",
+      "points": 5
+    },
+    "defenders": {
+      "floor": "ground",
+      "room": "Staff room",
+      "points": 5
+    }
+  },
+  "bomb_sites": {
+    "A": {
+      "floor": "ground",
+      "room": "Kitchen",
+      "plant_zone": [33, 3, 39, 9]
+    },
+    "B": {
+      "floor": "upper",
+      "room": "Office",
+      "plant_zone": [51, 19, 57, 25]
+    }
+  },
+  "rules": {
+    "door_width_m": "2-6 as given; doors are open gaps (optional door meshes later)",
+    "window": "opening 1.2 m tall, sill 0.9 m, can be leaned through and shot through; vaulting is a later milestone",
+    "pass_through": "Kitchen to Dining window (30,11)-(34,13) is a waist-high serving counter",
+    "breakable_wall": "destructible panels, hit points TBD in data; later milestone",
+    "floor_hatch": "1x1 destructible hatch at the listed spot, both floors; NOT allowed above or below the defender spawn",
+    "stairs": "walkable ramp, 3.2 m rise; players on stairs are visible from both floors",
+    "railed_void": "upper Mezzanine void: players can see and shoot down into the Dining room; cannot fall in (railing)"
+  },
+  "bot_waypoints": "auto-generate from room centers, doorways and stairs; add 2-3 hold-angle points in each bomb site",
+  "balance_targets": {
+    "travel_time_ratio_defender_to_attacker": "about 0.55-0.6 for both sites",
+    "bot_match_attacker_win_rate": "45-55 percent"
+  }
+}

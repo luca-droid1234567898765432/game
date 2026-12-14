@@ -1,0 +1,12 @@
+{
+  "codeLength": 6,
+  "alphabet": "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+  "nameLength": 18,
+  "maxRooms": 32,
+  "maxConnections": 128,
+  "defaultSize": 5,
+  "maxTeamSize": 5,
+  "maxTarget": 13,
+  "minSeconds": 30,
+  "maxSeconds": 300
+}

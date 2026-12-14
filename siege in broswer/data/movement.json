@@ -1,0 +1,12 @@
+{
+  "halfWidth": 0.32,
+  "headHalfSize": 0.16,
+  "sprintSpeed": 6.6,
+  "heightChangePerSecond": 3.6,
+  "leanSeconds": 0.16,
+  "stances": {
+    "stand":  { "height": 1.80, "speed": 4.60, "leanDistance": 0.40, "leanDegrees": 14 },
+    "crouch": { "height": 1.22, "speed": 2.45, "leanDistance": 0.34, "leanDegrees": 12 },
+    "prone":  { "height": 0.52, "speed": 1.15, "leanDistance": 0.22, "leanDegrees": 8 }
+  }
+}

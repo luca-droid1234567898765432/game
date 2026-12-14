@@ -1,0 +1,21 @@
+{
+  "startingHealth": 100,
+  "minPlayers": 2,
+  "roundTarget": 4,
+  "swapAfter": 3,
+  "buySeconds": 20,
+  "roundSeconds": 105,
+  "plantSeconds": 3,
+  "defuseSeconds": 5,
+  "bombSeconds": 35,
+  "defuseRadius": 2.25,
+  "resultSeconds": 5,
+  "matchResultSeconds": 10,
+  "friendlyFire": false,
+  "startingMoney": 1800,
+  "maxMoney": 9000,
+  "rewards": {
+    "kill": 300, "plant": 300, "defuse": 300,
+    "win": 2000, "loss": 1200, "lossStep": 300, "lossCap": 2400
+  }
+}

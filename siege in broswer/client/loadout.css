@@ -1,0 +1,166 @@
+#loadout {
+  width: min(1000px, 92vw);
+  max-height: 92vh;
+  padding: 0;
+  color: #f6f7f8;
+  background: #15202a;
+  border: 1px solid #53616a;
+  box-shadow: 0 30px 100px #080c11a6;
+  text-transform: uppercase;
+}
+#loadout::backdrop { background: #040c15ae; backdrop-filter: blur(7px); }
+.loadout-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #101820;
+  border-bottom: 1px solid #39424c;
+}
+#dismiss {
+  font: 30px/1 sans-serif;
+  background: transparent;
+  color: #c0cdda;
+  padding: 0 4px;
+}
+#dismiss:hover { color: white; }
+.workbench { display: grid; grid-template-columns: 55fr 45fr; }
+.profile, .choices { padding: clamp(20px, 3vw, 38px); }
+.profile {
+  background: radial-gradient(ellipse at 50% 44%, #344453, #16222e 75%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#rifle-name {
+  font: 400 54px/1 Anton, Impact, sans-serif;
+  transform: skewX(-7deg);
+  margin: 0 0 10px 4px;
+}
+#specs, dt, legend {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .105em;
+  color: #bac8d3;
+  margin: 0;
+}
+#specs { white-space: pre-wrap; }
+#preview {
+  width: 100%;
+  aspect-ratio: 2;
+  min-width: 0;
+  margin: 8px 0;
+  filter: drop-shadow(2px 18px 14px #05070980);
+}
+#stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px 10px;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid #ffffff30;
+}
+dd { margin: 2px 0 0; font-size: 24px; font-weight: 700; }
+.changed, .choices legend { color: var(--accent); }
+.profile small {
+  font-size: 14px;
+  color: #afbdc8;
+  margin-top: 18px;
+  text-transform: none;
+  letter-spacing: .035em;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: #10182082;
+  border-left: 1px solid #ffffff24;
+}
+#slots { display: grid; gap: 17px; }
+#budget { font-weight: 700; font-size: 18px; white-space: pre; letter-spacing: .05em; }
+#weapons { display: flex; gap: 8px; }
+#weapons button {
+  flex: 1;
+  justify-content: center;
+  padding: 12px 4px;
+  background: #263646;
+  color: white;
+  font-weight: 700;
+  font-size: 19px;
+  white-space: pre;
+}
+#weapons button[aria-pressed="true"] { background: var(--accent); color: #101820; }
+#weapons button:hover { outline: 1px solid white; }
+#equip:disabled { background: #485767; color: white; cursor: default; }
+fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+legend { padding: 0 0 9px; font-size: 17px; }
+.choices label {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  background: #ffffff08;
+  border: 1px solid #ffffff30;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  cursor: pointer;
+  position: relative;
+  align-content: center;
+}
+.choices label small { font-size: 13px; opacity: .8; }
+.choices input { position: absolute; opacity: 0; }
+.choices label:hover { background: #ffffff16; }
+.choices label:has(input:focus-visible) { outline: 2px solid white; outline-offset: 1px; }
+.choices label:has(input:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #ffcd3217;
+}
+#equip { width: 100%; min-height: 56px; }
+#equip span { font: bold 26px/1 sans-serif; }
+#ammo {
+  position: fixed;
+  bottom: 5vh;
+  right: 3vw;
+  width: 162px;
+  background: linear-gradient(100deg, #0c141fcd, #0c141ff5);
+  color: #f7f9fb;
+  padding: 12px 17px 14px;
+  text-transform: uppercase;
+  pointer-events: none;
+  border-right: 3px solid var(--accent);
+}
+#ammo-label, #reload-state { font-size: 15px; letter-spacing: .13em; font-weight: 600; }
+#ammo-label { color: #c1ceda; white-space: pre; }
+.counts { display: flex; align-items: baseline; gap: 9px; margin: 6px 0 10px; }
+#rounds { font: 400 44px/1.08 Anton, Impact, sans-serif; }
+#reserve { font-weight: 600; font-size: 24px; color: #d2d8df; }
+#reserve::before { content: '/'; margin-right: 9px; color: #7e8891; }
+.meter { height: 4px; background: #52616c; }
+#fill { height: 100%; background: var(--accent); transform-origin: left; }
+#reload-state:not(:empty) { margin-top: 8px; color: var(--accent); }
+#reticle { pointer-events: none; }
+@media (max-width: 800px) {
+  .workbench { display: block; }
+  #preview { align-self: center; max-width: 360px; }
+  #rifle-name { font-size: 38px; }
+  dt, #specs { font-size: 13px; letter-spacing: .05em; }
+  dd { font-size: 20px; }
+  #drag-help { bottom: 24vh; }
+  #ammo { width: 124px; padding: 8px 10px; }
+  #rounds { font-size: 34px; }
+  #reserve { font-size: 19px; }
+}
+@media (max-width: 490px) {
+  #posture { font-size: 13px; padding: 7px; }
+  #drag-help { bottom: 28vh; }
+}
